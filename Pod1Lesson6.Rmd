@@ -1,0 +1,498 @@
+---
+title: "Pod1Lesson6"
+output: html_document
+---
+
+## Today: Let's create some data visualizations.
+
+## Learning Goals
+
+By the end of this session, learners will be able to
+
+1.  Build and customize basic data visualizations in ggplot2 (including histograms, bar graphs, scatterplots, box plots, and violin plots).
+2.  Create custom themes and reusable function wrappers to apply consistent formatting across plots.
+3.  Visualize linear regression results using coefficient forest plots.
+
+In this lesson, we will explore the grammar of graphics using `ggplot2` to visualize data from raw counts to statistical models. We will cover how to build plots layer-by-layer, customize visual properties, create reusable styling functions, and visualize multiple linear regression outputs using forest plots.
+
+## NOTE
+
+Examples later on in this tutorial will use the long versions of rehab_study_long from Lesson 5 and rehab_study_demo from a previous lesson. There were a couple typos in Lesson 5 (that have since been fixed), so if you need the correct long form datasets, please download it at the link below. I have also included a link to the rehab_study_demo dataset, for ease.
+
+-   [rehab_study_long](https://github.com/reprorehab/reprorehab2026-pod1/blob/main/rehab_study_long.csv)
+
+-   [rehab_study_demo](https://github.com/reprorehab/reprorehab2026-pod1/blob/main/rehab_study_demo.csv)
+
+## Setting Up Your Workspace
+
+```{r}
+# clear your environment 
+rm(list = ls())
+# set the working directory 
+setwd('/Users/amreed18/Documents/ReproRehab/TA Materials/RR-TA-Materials-2026-2027')
+# read in your data 
+data <- read.csv('rehab_study.csv',
+                 header = TRUE)
+```
+
+## Install (if necessary) and load ggplot2 and tidyverse.
+
+```{r}
+# uncomment the following line of code if you need to install ggplot2.
+# install.packages("ggplot2)
+library(ggplot2)
+library(tidyverse)
+```
+
+## Understanding the language of ggplot.
+
+ggplot is a lot like an onion... it has layers. When building graphs using ggplot, you'll specify different aspects of the figure in each layer.
+
+### First Layer: What You Want to Plot
+
+-   the dataframe
+
+-   the variable you want on the x axis
+
+-   the variable you want on the y axis
+
+-   how you want things color coded by some condition/categorical variable in your dataset
+
+### Second Layer: What Type of Plot You Want
+
+This layer is typically called the "geom" layer because each function you use to specify the plot type will start with geom. Some common ones you'll probably be using are:
+
+-   geom_point(): scatter plot
+
+-   geom_bar() / geom_col(): bar graph (geom_col has a slightly different meaning but functionally, you can think of them as the same for now)
+
+-   geom_histogram(): histogram
+
+-   geom_boxplot(): boxplot
+
+-   geom_violin(): violin plot
+
+Within each of these functions, you can also edit things. For example, within geom_point(), you can change the shape, size, and opacity of each point on the graph. This will become more clear as we go through examples.
+
+### Third (and beyond) Layer(s): Dressing Up Your Plot
+
+In this layer is where you can add things like axes labels, titles, change the labels for variables/values on either axes, colors... whatever you've dreamed of, you can probably do here. Some basic functions to start are:
+
+-   labs(): Where you can specify the title, x axis title, and y axis title.
+
+-   scale_y_discrete(): Where you can clean up your y axis labels. For example, instead of showing the long/confusing variable name, you can change it to be clearer and shorter.
+
+Let's go through a couple examples.
+
+## Histograms
+
+```{r}
+ggplot(data, 
+       aes(x = baseline_score)) +
+  geom_histogram()
+```
+
+We got a warning about our bin width. We can edit this easily within the geom_histogram() layer.
+
+```{r}
+ggplot(data, 
+       aes(x = baseline_score)) +
+  geom_histogram(binwidth = 5)
+```
+
+We can also change the x axis title to be more polished.
+
+```{r}
+ggplot(data, 
+       aes(x = baseline_score)) +
+  geom_histogram(binwidth = 5) +
+  labs(
+    x = "Baseline Score"
+  )
+```
+
+## Bar Graphs
+
+Let's look at a simple bar graph.
+
+```{r}
+ggplot(data, aes(visits)) +
+  geom_bar()
+```
+
+What if we wanted to see how number of visits varies by group (intervention vs control)? We could do this by setting a fill condition within aes().
+
+```{r}
+# set group to a factor
+data$group <- as.factor(data$group)
+
+ggplot(data, aes(x = visits, fill = group)) +
+  geom_bar()
+```
+
+If you wanted to change this to be a side-by-side bar graph, we would alter the position. This is also an argument within each geom function. For a side-by-side bar graph, you set the position = "dodge".
+
+### Side by Side Bar Graph
+
+```{r}
+ggplot(data, aes(x = visits, fill = group)) +
+  geom_bar(position = "dodge")
+```
+
+#### Your Turn: Create a side by side bar graph filled based on completion status.
+
+```{r}
+# YOUR TURN 
+```
+
+### geom_bar vs geom_col
+
+`geom_bar`counts the number of observations in each categorical variable automatically (it computes the height for you).
+
+`geom_col` expects that you've already summarized your data and that you will provide the height of each bar specifically.
+
+In short, use `geom_bar` when you have raw data and want to see the raw count. Use `geom_col` when you have summary data and want to plot the values.
+
+For example,
+
+```{r}
+# geom_bar()
+ggplot(data, aes(visits, fill = group)) + 
+  geom_bar(position = "dodge") +
+  labs(
+    title = "geom_Bar() Graph",
+    x = "Number of Visits",
+    y = "Count",
+    fill = "Group"
+  )
+#geom_col() 
+avg_baselinescore <- aggregate(baseline_score ~ visits + group, data = data, FUN = mean) # for every unique combination of visits and group, calculate the mean of baseline_score and store this output to a new data frame called avg_baselinescore
+ggplot(avg_baselinescore, aes(x = visits, y = baseline_score, fill = group)) +
+  geom_col(position = "dodge") +
+  labs(
+    title = "Average Baseline Score by Visits and\nGroup Status using geom_col()",
+    x = "Visits",
+    y = "Average Baseliine Score",
+    fill = "Group"
+  )
+```
+
+## Scatter Plot
+
+Let's examine the relationship between `age` and `baseline_score`.
+
+```{r}
+ggplot(data, 
+       aes(x = baseline_score, 
+           y = age)) +
+  geom_point()
+```
+
+We can change the size of the dots based on another variable in the dataset to communicate even more information in one visual. For example, we could set the size = visits to see how this relationship varies based on age.
+
+```{r}
+ggplot(data, 
+       aes(x = baseline_score, 
+           y = age,
+           size = visits)) +
+  geom_point()
+```
+
+Or you can have the color of the dots change based on visit number if that's more your vibe.
+
+```{r}
+ggplot(data, 
+       aes(x = baseline_score, 
+           y = age,
+           color = visits)) +
+  geom_point()
+```
+
+If we just generally want to change the shape and size of our points because they're too big or too small, we can do that by adding shape and size arguments into the geom_point() function.
+
+```{r}
+ggplot(data, 
+       aes(x = baseline_score, 
+           y = age)) +
+  geom_point(shape = 1, size = 4)
+```
+
+If you're ever wondering what number equals what shape, there's a key available here: <https://ggplot2.tidyverse.org/articles/ggplot2-specs.html>
+
+You can also add a line of best fit to your scatter plot by adding a geom_smooth() layer.
+
+```{r}
+ggplot(data, 
+       aes(x = baseline_score, 
+           y = age)) +
+  geom_point() +
+  geom_smooth(method = "lm")
+```
+
+#### Your Turn: Scatter Plot Exercise
+
+1.  Calculate score_change variable which is followup_score - baseline_score.
+2.  Create a scatter plot examining the relationship between age and score_change.
+3.  Change the points to be different colors based on group.
+4.  Based on the key available provided at the link above, change the points to a hollow triangle point downward.
+5.  Add lines of best fit to your plot.
+6.  Add the following titles to your plot:
+    1.  Plot Title: Score Changes Based on Completion Status
+    2.  X axis: Score Change
+    3.  Y axis: Age
+
+```{r}
+# YOUR CODE HERE 
+```
+
+## Boxplots
+
+Some data visualizations, like boxplots, require your data to be in long format instead of wide.
+
+For the boxplot exercise, we're going to read in rehab_study_long, a dataset we created last week in Lesson 5 when we learned to pivot from wide to long, and vice versa.
+
+```{r}
+setwd('/Users/amreed18/Documents/ReproRehab/TA Materials/RR-TA-Materials-2026-2027')
+data_long <- read.csv('rehab_study_long.csv',
+                   header = TRUE)
+head(data_long)
+```
+
+We can create a simple boxplot looking at how baseline scores and follow up scores differ.
+
+```{r}
+ggplot(data_long, 
+       aes(x = factor(timepoint), y = score)) +
+  geom_boxplot()
+```
+
+#### Challenge: If you wanted to add each individual point to your box plot, what would you do?
+
+```{r}
+# your code here
+```
+
+## Violin Plots: Boxplot's Ivy League Sibling
+
+Violin plots show the distribution of a numeric variable for different groups - like boxplots, but they also display the density (the shape of the data). The wider sections of the violin show where more data points fall. This makes violin plots great for comparing how values are spread out across categories - not just their medians and quartiles.
+
+```{r}
+ggplot(data_long, 
+       aes(x = factor(timepoint), y = score)) +
+  geom_violin(trim = FALSE)
+```
+
+## Themes
+
+You can also change the theme of your plots to make them look more polished. There are preset themes OR you can create your own.
+
+### Preset Themes
+
+```{r}
+ggplot(data_long, 
+       aes(x = factor(timepoint), y = score)) +
+  geom_violin(trim = FALSE) +
+  theme_bw()
+```
+
+```{r}
+ggplot(data_long, 
+       aes(x = factor(timepoint), y = score)) +
+  geom_violin(trim = FALSE) +
+  theme_classic()
+```
+
+```{r}
+ggplot(data_long, 
+       aes(x = factor(timepoint), y = score)) +
+  geom_violin(trim = FALSE) +
+  theme_minimal()
+```
+
+### Build Your Own Theme Using theme()
+
+Text here/brief exp here
+
+```{r}
+ggplot(data, 
+       aes(x = baseline_score, 
+           y = age,
+           color = visits)) +
+  geom_point() +
+   theme_minimal(base_size = 13) +   # start with a clean base theme
+  theme(
+    plot.title = element_text(face = "bold", size = 16, hjust = 0.5), 
+    axis.title = element_text(face = "bold"),
+    axis.text = element_text(color = "gray25"),
+    panel.grid.major.x = element_blank(),  # remove vertical grid lines
+    panel.grid.minor = element_blank(),
+    legend.position = "bottom",
+    legend.title = element_text(face = "bold")
+  )
+```
+
+But what if you want to reuse your theme within an RMarkdown file? You can do that by creating a function.
+
+```{r}
+theme_clean <- function() {
+  theme_minimal(base_size = 13) +   # start with a clean base theme
+  theme(
+    plot.title = element_text(face = "bold", size = 16, hjust = 0.5), 
+    axis.title = element_text(face = "bold"),
+    axis.text = element_text(color = "gray25"),
+    panel.grid.major.x = element_blank(),  # remove vertical grid lines
+    panel.grid.minor = element_blank(),
+    legend.position = "bottom",
+    legend.title = element_text(face = "bold")
+  )
+}
+```
+
+In our environment, `theme_clean()` now exists. This means we can apply it to any plot now without having to rewrite all those lines of code.
+
+```{r}
+ggplot(data, aes(x = visits, fill = group)) +
+  geom_bar(position = "dodge") +
+  theme_clean()
+```
+
+# Mini Intro to Data Analysis: Linear Regression
+
+While creating scatter plots earlier, we were looking at the relationship between two continuous variables. If we wanted to examine their relationship more formally, we could perform linear regression analysis. For all intents and purposes, we are going to assume that all the assumptions of linear regression are met.
+
+To do this in R, we use the lm() function.
+
+| model \<- lm(Y \~ X, data = dataframe of interest)
+
+And to see the results, you can use summary().
+
+| summary(model)
+
+Let's revisit the score_change vs age question.
+
+## Simple Linear Regression Example
+
+```{r}
+model <- lm(score_change ~ age,
+            data = data)
+# show the results 
+summary(model)
+```
+
+Now, what if we wanted to see how income also impacts score_change?
+
+In Lesson 5, we learned how to read in external files and merge datasets using a common identifier. Before we can test whether income influences score change, we need to bring in the demographic data and merge it with our current dataset.
+
+### Recall Challenge
+
+**Goal: Read in `rehab_study_demo.csv`**, clean the formatting of `income_usd` so R recognizes it as numeric, match the ID variable, and join it with `data` into a new dataframe called `demo_rehab`.
+
+```{r}
+# YOUR CODE HERE
+```
+
+## Multiple Linear Regression Example
+
+```{r}
+model2 <- lm(score_change ~ age + income_usd,
+             data = demo_rehab)
+summary(model2)
+```
+
+## Visualizing Regression Results: Coefficient Forest Plot
+
+One way to visualize regression results can be through creating a regression coefficient forest plot. This is a visual chart that displays regression model estimates (such as beta coefficients, odd ratios, or hazard ratios) along with their confidence intervals.
+
+Instead of reading a long, dense table of numbers, a forest plot quickly lets you see the direction, size, and statistical significance of each variable.
+
+Now, this can take some data manipulation to accomplish but is worth it in the end. We are going to walk through how to create a forest plot with our multiple regression model, model2.
+
+### First, we need to convert our model2 summary to a standardized clean data frame using tidy() within the broom package.
+
+```{r}
+#uncomment the line below to install broom if necessary
+#install.packages("broom)
+library(broom)
+model2df <- tidy(model2)
+```
+
+### Second, we need extract the confidence intervals from the model summary and add them to the model2df
+
+```{r}
+# extract confidence intervals from model2 
+ci <- confint(model2)
+# add them to model2df 
+model2df$conf.low <- ci[,1]
+model2df$conf.high <- ci[,2]
+# reorder - better comment needed here
+model2df$term <- reorder(model2df$term, model2df$estimate)
+```
+
+### Third, we need to add a column that specifies whether something is "Significant" or "Not Significant" based on the p value. We'll say that p \< 0.05 is significant.
+
+```{r}
+model2df$sig <- ifelse(model2df$p.value < 0.05, "Significant", "Not Significant")
+```
+
+### Fourth, we filter out the intercept since we don't need that on our plot.
+
+```{r}
+model2df <- model2df %>% filter(term != "(Intercept)")
+```
+
+### Now, we can create our coefficient forest plot.
+
+```{r}
+model2.coefficient.plot <- ggplot(model2df, 
+                                  aes(x=estimate, y=term, color = sig)) +
+  # what type of graph: a point/dot based graph
+  geom_point() +
+  # adds the whiskers for the confidence intervals
+  geom_errorbar(orientation = "y", 
+                aes(xmin=conf.low,xmax=conf.high), height = 0.2) +
+  # changes the y axis labels 
+  scale_y_discrete(labels = c("age" = "Age", "income_usd" = "Income (USD)"
+  )) +
+  # adds a vertical dashed line at 0 
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  # makes significant values reed and non-significant values gray
+  scale_color_manual(values=c("Significant"="firebrick","Not Significant"= "gray40")) +
+  # now let's dress up the plot
+  theme(
+    # make the plot title bold, centered, and size 14
+    plot.title = element_text(hjust = 0.5, size = 14, face = "bold"),
+    # bold the x and y axes titles, size 12
+    axis.title.x = element_text(size = 12, face = "bold"),
+    axis.title.y = element_text(size = 12, face = "bold"),
+    # add just any axes text to be size 10 and bold
+    axis.text.x = element_text(size = 10, face = "bold"),
+    axis.text.y = element_text(size = 10, face = "bold"),
+    # for the legend, bolden the text and size 10
+    legend.text = element_text(size = 10, face = "bold"),
+    # put the legend at the bottom
+    legend.position = "bottom"
+  ) +
+  labs(
+    x = "Coefficient Estimate",     # x axis label
+    y = "Predictor",                # y axis label
+    color = "",                     # don't need a label for the legend 
+    title = "Regression Coefficients with 95% Confidence Intervals"  # title 
+  ) 
+# view your plot
+model2.coefficient.plot
+```
+
+#### Your Turn: Forest Plot Challenge
+
+Now it's your turn to fit a model and visualize the results!
+
+1.  Fit a multiple linear regression model (`model3`) predicting `score_change` using `age`, `income_usd`, and `visits`.
+2.  Convert your model to a tidy data frame using `tidy()` from the `broom` package.
+3.  Extract the 95% confidence intervals and add them as `conf.low` and `conf.high` columns.
+4.  Add a `sig` column categorizing variables as "Significant" ($p < 0.05$) or "Not Significant".
+5.  Filter out the intercept term.
+6.  Create a coefficient forest plot displaying the estimates and 95% confidence intervals for all three predictors. Apply your custom `theme_clean()` function to dress up the plot!
+
+```{r}
+# YOUR CODE HERE 
+```

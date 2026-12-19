@@ -49,7 +49,7 @@ There is no expectation that you'll understand everything immediately. Learning 
 ## Course Resources
 
 Additional course information—including the syllabus, recordings, meeting links, and shared resources—is available on the Pod 1 website.
-https://madelineratoza.github.io/2026Pod1/
+https://reprorehab.github.io/2026-pod1/
 
 ---
 

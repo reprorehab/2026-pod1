@@ -22,6 +22,6 @@ This page serves to organize links and resources that will be used for ReproReha
 
 [Slack Channel](https://reprorehab.slack.com/archives/C0C3T87Q9CY) - Primary space for announcements, questions, discussions, and communication throughout the pod.
 
-[ReproRehab Github](https://github.com/reprorehab/reprorehab2026-pod1) - Repository where all workshop code, scripts, and reproducible project materials will be stored and updated throughout the year.
+[ReproRehab Github](https://github.com/reprorehab/2026-pod1) - Repository where all workshop code, scripts, and reproducible project materials will be stored and updated throughout the year.
 
 [Google Drive](https://drive.google.com/drive/folders/1LEQUHGL-NXa6rSw6Od74OalAv0U6V_bR) - Shared folder containing meeting recordings, slides, handouts, reference materials, and other resources used during the pod.

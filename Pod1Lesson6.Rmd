@@ -19,9 +19,9 @@ In this lesson, we will explore the grammar of graphics using `ggplot2` to visua
 
 Examples later on in this tutorial will use the long versions of rehab_study_long from Lesson 5 and rehab_study_demo from a previous lesson. There were a couple typos in Lesson 5 (that have since been fixed), so if you need the correct long form datasets, please download it at the link below. I have also included a link to the rehab_study_demo dataset, for ease.
 
--   [rehab_study_long](https://github.com/reprorehab/reprorehab2026-pod1/blob/main/rehab_study_long.csv)
+-   [rehab_study_long](https://github.com/reprorehab/2026-pod1/blob/main/rehab_study_long.csv)
 
--   [rehab_study_demo](https://github.com/reprorehab/reprorehab2026-pod1/blob/main/rehab_study_demo.csv)
+-   [rehab_study_demo](https://github.com/reprorehab/2026-pod1/blob/main/rehab_study_demo.csv)
 
 ## Setting Up Your Workspace
 

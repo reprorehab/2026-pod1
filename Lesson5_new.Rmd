@@ -16,11 +16,11 @@ By the end of this session, learners will be able to:
 
 We are going to continue working with the rehab_study.csv, but we are going to try merging it with some demographic data that was stored in a separate CSV file called rehab_study_demo.csv. For the final "Your Turn" at the end, we will also be introducing another fake dataset called lab_results.csv. These 3 CSVs are all available on the GitHub, but if you need them again, you can download them here. Just make sure you save them in the directory you'll be working from!
 
--   Download rehab_study.csv from [GitHub](https://github.com/reprorehab/reprorehab2026-pod1/blob/main/rehab_study.csv)
+-   Download rehab_study.csv from [GitHub](https://github.com/reprorehab/2026-pod1/blob/main/rehab_study.csv)
 
--   Download rehab_study_demo.csv from [GitHub](https://github.com/reprorehab/reprorehab2026-pod1/blob/main/rehab_study_demo.csv)
+-   Download rehab_study_demo.csv from [GitHub](https://github.com/reprorehab/2026-pod1/blob/main/rehab_study_demo.csv)
 
--   Download lab_results.csv from [GitHub](https://github.com/reprorehab/reprorehab2026-pod1/blob/main/lab_results.csv)
+-   Download lab_results.csv from [GitHub](https://github.com/reprorehab/2026-pod1/blob/main/lab_results.csv)
 
 ## 1. Setting Up Your Workspace
 

@@ -25,3 +25,17 @@ This page serves to organize links and resources that will be used for ReproReha
 [ReproRehab Github](https://github.com/reprorehab/2026-pod1) - Repository where all workshop code, scripts, and reproducible project materials will be stored and updated throughout the year.
 
 [Google Drive](https://drive.google.com/drive/folders/1LEQUHGL-NXa6rSw6Od74OalAv0U6V_bR) - Shared folder containing meeting recordings, slides, handouts, reference materials, and other resources used during the pod.
+
+## Bootcamp Lessons & Toolkit
+
+| Lesson | Topic | Source File(s) |
+| :--- | :--- | :--- |
+| Lesson 1 | Getting Started with R & RStudio | [Quarto Source](https://github.com/reprorehab/2026-pod1/tree/main/lessons/lesson-01) / [Lesson 1.Rmd](https://github.com/reprorehab/2026-pod1/blob/main/Lesson%201.Rmd) |
+| Lesson 2 | Getting Started with Data | [Quarto Source & Data](https://github.com/reprorehab/2026-pod1/tree/main/lessons/lesson-02) |
+| Lesson 3 | Variable Types, Loops, and Conditionals | [Lesson3.Rmd](https://github.com/reprorehab/2026-pod1/blob/main/Lesson3.Rmd) |
+| Lesson 4 | Data Manipulation in R (`dplyr`) | [Quarto Source](https://github.com/reprorehab/2026-pod1/tree/main/lessons/lesson-04) |
+| Lesson 5 | Data Manipulation and Wrangling | [Lesson5_new.Rmd](https://github.com/reprorehab/2026-pod1/blob/main/Lesson5_new.Rmd) |
+| Lesson 6 | Intro to Data Visualization in R | [Pod1Lesson6.Rmd](https://github.com/reprorehab/2026-pod1/blob/main/Pod1Lesson6.Rmd) |
+| Lesson 7 | Data Visualization, Continued | [Quarto Source](https://github.com/reprorehab/2026-pod1/tree/main/lessons/lesson-07) |
+| Lesson 8 | Data Analysis & Self-Guided Growth in R | [Quarto Source](https://github.com/reprorehab/2026-pod1/tree/main/lessons/lesson-08) |
+| Toolkit | Independent Learning in R | [Quarto Source](https://github.com/reprorehab/2026-pod1/tree/main/lessons/toolkit) |

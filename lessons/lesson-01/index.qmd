@@ -1,0 +1,664 @@
+---
+title: "ReproRehab Pod: Introduction to R"
+subtitle: "Week 1 — RStudio, R Markdown, Reproducibility, and Responsible Use of AI"
+author: "Madeline Ratoza"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-fold: false
+    code-tools: true
+    theme: cosmo
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+# Learning goals
+
+By the end of this 60-minute session, learners will be able to:
+
+1. Identify the main parts of the RStudio interface.
+2. Explain what the Environment pane shows.
+3. Describe why saving code in an R Markdown-style document supports reproducibility.
+4. Recognize and run R code chunks.
+5. Use a few basic R commands and functions.
+6. Recognize that errors are a normal part of coding.
+7. Describe responsible ways to use generative AI when learning R.
+
+# Suggested session plan
+
+| Time | Activity |
+|---|---|
+| 0–8 min | Introductions and goals |
+| 8–20 min | RStudio environment and panes |
+| 20–32 min | R Markdown concepts and code chunks |
+| 32–48 min | Basic R coding |
+| 48–55 min | Errors and reproducible workflow habits |
+| 55–60 min | Responsible AI and exit check |
+
+---
+
+# 1. Introduction
+
+- Any Questions and Comments in the last week? 
+- Any issues downloading R? 
+
+---
+
+# 2. R, RStudio, and the RStudio Environment
+
+Before we start coding, it helps to distinguish between **R** and **RStudio**.
+
+**R** is the programming language.
+
+**RStudio** is the program we use to write, run, organize, and inspect R code.
+
+RStudio gives us one workspace for:
+
+- writing code;
+- running code;
+- looking at data;
+- creating graphs;
+- viewing help;
+- organizing an analysis.
+
+Most RStudio layouts contain four main panes.
+
+## Source pane
+
+Usually in the upper-left.
+
+This is where we write and save files such as:
+
+- R scripts (`.R`)
+- R Markdown files (`.Rmd`)
+- Quarto files (`.qmd`)
+
+The important idea is that this pane contains the **saved instructions for your analysis**.
+
+## Console
+
+Usually in the lower-left.
+
+This is where R actually runs commands.
+
+You can type directly into the Console.
+
+Try:
+
+```r
+2 + 2
+```
+
+You should see something like:
+
+```text
+[1] 4
+```
+
+The Console is useful for quick experimentation.
+
+But commands typed only in the Console are easy to lose.
+
+> **Good habit:** If you might need to do it again, save it as code.
+
+## Environment pane
+
+Usually in the upper-right.
+
+The Environment keeps track of **objects that currently exist in your R session**.
+
+At the beginning of a new session, the Environment may be empty.
+
+Let's create an object:
+
+```{r}
+my_number <- 10
+```
+
+Now look at the Environment pane.
+
+You should see an object called `my_number`.
+
+Run:
+
+```{r}
+my_number
+```
+
+Now create another object:
+
+```{r}
+my_name <- "ReproRehab"
+```
+
+Look at the Environment again.
+
+You should now see two objects.
+
+The Environment is useful because it lets you see what currently exists in memory.
+
+However, the Environment is **not your analysis record**.
+
+If someone only had the value `10`, they would not know how or why you created it.
+
+That is why saving the **code that creates your objects** is so important.
+
+## Files, Plots, Packages, Help, and Viewer
+
+The lower-right pane contains several useful tabs.
+
+You may use:
+
+- **Files** to navigate files
+- **Plots** to view graphs
+- **Packages** to work with installed packages
+- **Help** to view documentation
+- **Viewer** to display certain outputs
+
+We will use these throughout the pod.
+
+---
+
+# 3. Why Use R Markdown?
+
+A common way to work reproducibly in R is with an **R Markdown file**.
+
+R Markdown files end in:
+
+```text
+.Rmd
+```
+
+They let us combine:
+
+- written explanation;
+- R code;
+- code output;
+- tables;
+- graphs;
+- interpretation.
+
+Instead of having one file with code and another file explaining what you did, the analysis and explanation can live together.
+
+That makes the work easier to:
+
+- understand;
+- reproduce;
+- revise;
+- share;
+- return to months later.
+
+For research, this is especially useful because it creates a record of both:
+
+1. **what you did**, and
+2. **why you did it**.
+
+---
+
+# 4. What Is a Code Chunk?
+
+In R Markdown, R code is usually placed inside a **code chunk**.
+
+It looks like this:
+
+````markdown
+```{r}
+2 + 2
+```
+````
+
+The chunk tells the document:
+
+> Run this section as R code.
+
+The rest of the document can remain normal written text.
+
+This lets us move back and forth between explanation and analysis.
+
+For example, we might write:
+
+> We calculated the average score for the sample.
+
+Then include the code that actually performs the calculation.
+
+```{r}
+mean(c(80, 85, 90, 95))
+```
+
+The code and the explanation stay together.
+
+---
+
+# 5. R Markdown and Quarto
+
+This lesson is actually written in **Quarto**, which uses a `.qmd` file.
+
+Quarto and R Markdown are closely related.
+
+Both allow us to combine:
+
+- text;
+- executable R code;
+- output;
+- tables;
+- figures.
+
+The code chunks you see in this lesson work in essentially the same way as R Markdown code chunks.
+
+For this course, the main concept to remember is:
+
+> **Your written explanation and your R code can live together in one reproducible document.**
+
+You do not need to master the differences between R Markdown and Quarto today.
+
+---
+
+# 6. Run Your First Code Chunks
+
+Run this chunk:
+
+```{r}
+2 + 2
+```
+
+Try another:
+
+```{r}
+10 / 2
+```
+
+And another:
+
+```{r}
+3 * 4
+```
+
+You can usually run:
+
+- one line at a time; or
+- an entire chunk.
+
+## Comments
+
+Anything after `#` is a comment.
+
+R does not execute comments.
+
+```{r}
+# This is a comment
+
+5 + 5
+```
+
+Comments are useful because they help explain what your code is doing.
+
+For example:
+
+```{r}
+# Calculate the total number of participants across two groups
+15 + 18
+```
+
+---
+
+# 7. Basic Calculations in R
+
+R can function like a calculator.
+
+```{r}
+10 + 5
+10 - 5
+10 * 5
+10 / 5
+```
+
+R also understands exponents:
+
+```{r}
+2^3
+```
+
+And common mathematical functions:
+
+```{r}
+sqrt(81)
+```
+
+## Try it yourself
+
+Change the values and rerun the chunk.
+
+```{r}
+25 + 17
+100 / 4
+sqrt(144)
+```
+
+---
+
+# 8. Functions
+
+Much of R involves using **functions**.
+
+Functions tell R to perform an action.
+
+A common pattern looks like this:
+
+```text
+function_name(input)
+```
+
+For example:
+
+```{r}
+sqrt(25)
+```
+
+Here:
+
+- `sqrt` is the function
+- `25` is the input
+
+Another example:
+
+```{r}
+round(3.14159)
+```
+
+Try changing the number:
+
+```{r}
+round(8.726)
+```
+
+---
+
+# 9. Working with a Small Built-In Dataset
+
+R includes built-in datasets that are useful for practice.
+
+We will use one called `mtcars`.
+
+You do not need to understand the dataset in detail today.
+
+Run:
+
+```{r}
+head(mtcars)
+```
+
+The `head()` function shows the first several rows.
+
+Now look at the variable names:
+
+```{r}
+names(mtcars)
+```
+
+We can also ask R to summarize the dataset:
+
+```{r}
+summary(mtcars)
+```
+
+Do not worry about interpreting everything yet.
+
+The goal is simply to see that we can give R a dataset and ask it to perform an action.
+
+---
+
+# 10. Working with One Variable
+
+We can also work with a single variable inside a dataset.
+
+For example:
+
+```{r}
+mean(mtcars$mpg)
+```
+
+This means:
+
+- use the dataset `mtcars`;
+- find the variable `mpg`;
+- calculate its mean.
+
+Try:
+
+```{r}
+median(mtcars$mpg)
+max(mtcars$mpg)
+min(mtcars$mpg)
+```
+
+Before running each command, make a prediction about what you think R will return.
+
+---
+
+# 11. A Small Preview of Objects
+
+We will spend much more time on objects next week.
+
+For now, notice that we can save the result of a calculation.
+
+```{r}
+average_mpg <- mean(mtcars$mpg)
+```
+
+Look at the Environment pane.
+
+You should now see:
+
+```text
+average_mpg
+```
+
+Run:
+
+```{r}
+average_mpg
+```
+
+The symbol:
+
+```text
+<-
+```
+
+means **assign**.
+
+We are telling R:
+
+> Calculate the mean of `mtcars$mpg` and save the result as an object called `average_mpg`.
+
+---
+
+# 12. Errors Are Normal
+
+Errors are part of coding.
+
+Run this:
+
+```{r error=TRUE}
+Mean(mtcars$mpg)
+```
+
+R gives us an error.
+
+Why?
+
+R is **case-sensitive**.
+
+`Mean()` and `mean()` are different.
+
+Now fix it:
+
+```{r}
+mean(mtcars$mpg)
+```
+
+Try another intentional error:
+
+```{r error=TRUE}
+mean(mtcars$miles_per_gallon)
+```
+
+That variable does not exist.
+
+How could we check the actual variable names?
+
+```{r}
+names(mtcars)
+```
+
+> **Good habit:** When R gives you an error, read the error message before changing the code.
+
+---
+
+# 13. Why Save Code Instead of Just the Environment?
+
+Imagine that you create:
+
+```{r}
+study_mean <- mean(mtcars$mpg)
+```
+
+The result appears in your Environment.
+
+But another person looking only at that object would not know:
+
+- where the data came from;
+- which variable you used;
+- which function you used;
+- what changes were made before the calculation.
+
+The saved code documents the process.
+
+That is one of the foundations of **reproducibility**.
+
+For research, we want to be able to recreate results from the saved code rather than depend on objects that happen to be sitting in the Environment.
+
+---
+
+# 14. From R Markdown to a Webpage
+
+One major advantage of R Markdown-style documents is that they can be turned into polished outputs.
+
+These may include:
+
+- HTML webpages;
+- Word documents;
+- PDFs;
+- presentations.
+
+In R Markdown, this process is often called **knitting**.
+
+In Quarto, it is called **rendering**.
+
+The basic idea is the same:
+
+> The document runs the code and combines the text, code, and output into a finished document.
+
+This lesson was rendered from a `.qmd` file into the webpage you are reading.
+
+---
+
+# 15. Reproducibility Habits to Start Now
+
+For now, focus on a few simple habits:
+
+1. Save important commands in a script or reproducible document instead of relying only on the Console.
+2. Use comments to explain what your code is doing.
+3. Give objects understandable names.
+4. Keep the code that produced your results.
+5. Treat errors as useful information.
+
+You do not need to write perfect code.
+
+You need to be able to understand what your code is doing and reproduce what you did.
+
+---
+
+# 16. Responsible Use of Generative AI
+
+AI tools can be useful when learning R.
+
+They can help:
+
+- explain an error;
+- explain unfamiliar code;
+- suggest a function to investigate;
+- create a small practice example;
+- translate technical language into plain language.
+
+## Be careful with research data
+
+Do not paste identifiable, confidential, protected, or restricted research data into a public AI tool unless use of that tool has been specifically approved for those data.
+
+For practice, use:
+
+- built-in datasets;
+- synthetic data;
+- appropriately de-identified examples.
+
+## Verify AI-generated code
+
+Before using AI-generated code:
+
+1. Read it.
+2. Run it.
+3. Look at the output.
+4. Confirm that it did what you intended.
+5. Be able to explain what the code does.
+
+---
+
+# 17. Mini Challenge
+
+Create a new code chunk that does all three of the following:
+
+- calculates the mean of `mtcars$wt`;
+- calculates the maximum value of `mtcars$mpg`;
+- includes at least one comment.
+
+```{r}
+# Write your code here
+
+```
+
+## Optional extension
+
+Save one of your answers as an object and look for it in the Environment.
+
+```{r}
+# Optional challenge
+
+```
+
+---
+
+# Exit Check
+
+Before we finish, can you answer these questions?
+
+- What is the difference between R and RStudio?
+- What does the Environment pane show?
+- Why is saving code important?
+- What is an R Markdown code chunk?
+- What does `#` mean in R?
+- What does `<-` do?
+- What should you do when R gives you an error?
+- How are R Markdown and Quarto similar?
+
+## One-minute reflection
+
+**One thing I can now do in R is:**
+
+**One thing I am still curious about is:**
+
+---
+
+

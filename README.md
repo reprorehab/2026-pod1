@@ -46,6 +46,24 @@ There is no expectation that you'll understand everything immediately. Learning 
 
 ---
 
+## Bootcamp Lessons & Toolkit
+
+- **TAs:** Alexandra Reed (`reed441`) and Madeline Ratoza (`madelineratoza`)
+
+| Lesson | Topic | Source | Author / Origin |
+| :--- | :--- | :--- | :--- |
+| Lesson 1 | Getting Started with R & RStudio | [`lessons/lesson-01/`](lessons/lesson-01/) & [`Lesson 1.Rmd`](Lesson%201.Rmd) | Madeline Ratoza ([`2026Pod1Lesson1`](https://github.com/madelineratoza/2026Pod1Lesson1)) |
+| Lesson 2 | Getting Started with Data | [`lessons/lesson-02/`](lessons/lesson-02/) (`rehab_study.csv`) | Madeline Ratoza ([`2026Pod1Lesson2`](https://github.com/madelineratoza/2026Pod1Lesson2)) |
+| Lesson 3 | Variable Types, Loops, and Conditionals | [`Lesson3.Rmd`](Lesson3.Rmd) | Alexandra Reed |
+| Lesson 4 | Data Manipulation in R (`dplyr`) | [`lessons/lesson-04/`](lessons/lesson-04/) | Madeline Ratoza ([`Data-Manipulation`](https://github.com/madelineratoza/Data-Manipulation)) |
+| Lesson 5 | Data Manipulation and Wrangling | [`Lesson5_new.Rmd`](Lesson5_new.Rmd) | Alexandra Reed |
+| Lesson 6 | Intro to Data Visualization in R | [`Pod1Lesson6.Rmd`](Pod1Lesson6.Rmd) | Alexandra Reed |
+| Lesson 7 | Data Visualization, Continued | [`lessons/lesson-07/`](lessons/lesson-07/) | Madeline Ratoza ([`Pod-1-Lesson-7`](https://github.com/madelineratoza/Pod-1-Lesson-7)) |
+| Lesson 8 | Data Analysis & Self-Guided Growth in R | [`lessons/lesson-08/`](lessons/lesson-08/) | Madeline Ratoza ([`Pod1-Lesson-8`](https://github.com/madelineratoza/Pod1-Lesson-8)) |
+| Toolkit | Independent Learning in R | [`lessons/toolkit/`](lessons/toolkit/) | Madeline Ratoza ([`Pod_1_Toolkit_for_Independent_Learning`](https://github.com/madelineratoza/Pod_1_Toolkit_for_Independent_Learning)) |
+
+---
+
 ## Course Resources
 
 Additional course information—including the syllabus, recordings, meeting links, and shared resources—is available on the Pod 1 website.
